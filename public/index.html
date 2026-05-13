@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LUXE Shop - Thời trang cao cấp, phong cách hiện đại. Mua sắm online dễ dàng với ưu đãi hấp dẫn.">
+  <title>LUXE Shop - Thời Trang Cao Cấp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="main-header">
+  <div class="header-inner">
+    <a href="#" class="logo">LUXE✦SHOP</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Trang chủ</a></li>
+        <li><a href="#categories">Danh mục</a></li>
+        <li><a href="#products">Sản phẩm</a></li>
+        <li><a href="#deals">Ưu đãi</a></li>
+        <li><a href="#reviews">Đánh giá</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm..." onkeyup="filterProducts(this.value)">
+      </div>
+      <button class="cart-btn" id="cart-toggle" onclick="toggleCart()">
+        🛒
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">🔥 Giảm giá đến 50% - Mùa hè 2026</div>
+      <h1>Phong Cách<br><span>Đẳng Cấp</span><br>Của Riêng Bạn</h1>
+      <p>Khám phá bộ sưu tập thời trang cao cấp mới nhất. Thiết kế tinh tế, chất liệu premium, giá cả hợp lý.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Mua sắm ngay</button>
+        <button class="btn-outline" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Khám phá</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=400&fit=crop" alt="Featured product">
+        <h3>Bộ sưu tập Hè 2026</h3>
+        <div class="price">Từ 890.000₫</div>
+      </div>
+      <div class="float-badge top-right">
+        <div class="stat-num">15K+</div>
+        <div class="stat-label">Khách hàng</div>
+      </div>
+      <div class="float-badge bottom-left">
+        <div class="stat-num">⭐ 4.9</div>
+        <div class="stat-label">Đánh giá</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="section-header">
+    <h2>Danh Mục <span>Nổi Bật</span></h2>
+    <p>Khám phá các bộ sưu tập đa dạng phong cách</p>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card" onclick="filterByCategory('ao')">
+      <div class="cat-icon">👕</div>
+      <h3>Áo</h3>
+      <p>120+ sản phẩm</p>
+    </div>
+    <div class="cat-card" onclick="filterByCategory('quan')">
+      <div class="cat-icon">👖</div>
+      <h3>Quần</h3>
+      <p>85+ sản phẩm</p>
+    </div>
+    <div class="cat-card" onclick="filterByCategory('giay')">
+      <div class="cat-icon">👟</div>
+      <h3>Giày</h3>
+      <p>95+ sản phẩm</p>
+    </div>
+    <div class="cat-card" onclick="filterByCategory('phukien')">
+      <div class="cat-icon">⌚</div>
+      <h3>Phụ kiện</h3>
+      <p>60+ sản phẩm</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <h2>Sản Phẩm <span>Bán Chạy</span></h2>
+    <p>Những sản phẩm được yêu thích nhất tại LUXE Shop</p>
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="setFilter('all',this)">Tất cả</button>
+    <button class="filter-tab" onclick="setFilter('ao',this)">Áo</button>
+    <button class="filter-tab" onclick="setFilter('quan',this)">Quần</button>
+    <button class="filter-tab" onclick="setFilter('giay',this)">Giày</button>
+    <button class="filter-tab" onclick="setFilter('phukien',this)">Phụ kiện</button>
+  </div>
+  <div class="products-grid" id="products-grid">
+    <!-- Products injected by JS -->
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section id="deals">
+  <div class="promo-banner reveal">
+    <div class="promo-content">
+      <h2>🔥 Flash Sale Cuối Tuần</h2>
+      <p>Giảm thêm 20% cho tất cả đơn hàng trên 1 triệu đồng</p>
+      <div class="countdown">
+        <div class="countdown-item"><div class="num" id="cd-hours">08</div><div class="label">Giờ</div></div>
+        <div class="countdown-item"><div class="num" id="cd-mins">45</div><div class="label">Phút</div></div>
+        <div class="countdown-item"><div class="num" id="cd-secs">30</div><div class="label">Giây</div></div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Mua ngay →</button>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="section-header">
+    <h2>Khách Hàng <span>Nói Gì</span></h2>
+    <p>Hàng nghìn khách hàng tin tưởng LUXE Shop</p>
+  </div>
+  <div class="testimonials">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+      <p>"Chất lượng sản phẩm tuyệt vời! Giao hàng nhanh, đóng gói cẩn thận. Chắc chắn sẽ mua lại."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">TL</div>
+        <div><div class="testimonial-name">Thanh Lam</div><div class="testimonial-role">Khách hàng VIP</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+      <p>"Thiết kế đẹp, form dáng chuẩn. Mặc lên rất sang trọng. Đội ngũ CSKH rất nhiệt tình."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">MH</div>
+        <div><div class="testimonial-name">Minh Hoàng</div><div class="testimonial-role">Fashion Blogger</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+      <p>"Giá cả hợp lý, chất liệu premium. Đặc biệt thích chính sách đổi trả linh hoạt của shop."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">HA</div>
+        <div><div class="testimonial-name">Hương Anh</div><div class="testimonial-role">Stylist</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">LUXE✦SHOP</a>
+      <p>Thương hiệu thời trang cao cấp hàng đầu Việt Nam. Mang đến phong cách sống đẳng cấp cho mọi người.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sản phẩm</h4>
+      <ul>
+        <li><a href="#">Áo nam/nữ</a></li>
+        <li><a href="#">Quần nam/nữ</a></li>
+        <li><a href="#">Giày dép</a></li>
+        <li><a href="#">Phụ kiện</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hỗ trợ</h4>
+      <ul>
+        <li><a href="#">Hướng dẫn mua hàng</a></li>
+        <li><a href="#">Chính sách đổi trả</a></li>
+        <li><a href="#">Vận chuyển</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Liên hệ</h4>
+      <ul>
+        <li><a href="#">📍 123 Nguyễn Huệ, Q1, TP.HCM</a></li>
+        <li><a href="#">📞 1900 xxxx</a></li>
+        <li><a href="#">✉️ info@luxeshop.vn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 LUXE Shop. All rights reserved.</span>
+    <span>Made with ❤️ in Vietnam</span>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cart-header">
+    <h2>🛒 Giỏ hàng</h2>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty" id="cart-empty">
+      <div class="empty-icon">🛍️</div>
+      <p>Giỏ hàng trống</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Tổng cộng:</span>
+      <span class="total-price" id="cart-total">0₫</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Thanh toán ngay →</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkout-modal" style="display:none" onclick="if(event.target===this)closeCheckout()">
+  <div class="checkout-form">
+    <div class="checkout-header">
+      <h2>📋 Thông tin đặt hàng</h2>
+      <button class="modal-close-btn" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="checkout-body">
+      <div class="form-field"><label>Họ tên *</label><input type="text" id="o-name" placeholder="Nguyễn Văn A"></div>
+      <div class="form-field"><label>Số điện thoại *</label><input type="tel" id="o-phone" placeholder="0901234567"></div>
+      <div class="form-field"><label>Địa chỉ giao hàng *</label><input type="text" id="o-address" placeholder="123 Nguyễn Huệ, Q1, TP.HCM"></div>
+      <div class="form-field"><label>Email</label><input type="email" id="o-email" placeholder="email@example.com"></div>
+      <div class="form-field"><label>Ghi chú</label><textarea id="o-note" rows="2" placeholder="Ghi chú cho đơn hàng..."></textarea></div>
+    </div>
+    <div class="checkout-footer">
+      <button class="btn-outline" onclick="closeCheckout()">Quay lại</button>
+      <button class="btn-primary" onclick="submitOrder()">Xác nhận đặt hàng →</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span class="toast-msg" id="toast-msg">Đã thêm vào giỏ hàng!</span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

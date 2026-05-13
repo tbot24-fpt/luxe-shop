@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXE Admin - Quản lý cửa hàng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- LOGIN -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-card">
+      <div class="login-logo">LUXE✦ADMIN</div>
+      <p class="login-subtitle">Đăng nhập quản trị</p>
+      <div class="form-group">
+        <label>Tài khoản</label>
+        <input type="text" id="login-user" value="admin" placeholder="Username">
+      </div>
+      <div class="form-group">
+        <label>Mật khẩu</label>
+        <input type="password" id="login-pass" value="admin123" placeholder="Password">
+      </div>
+      <button class="btn-login" onclick="login()">Đăng nhập →</button>
+      <div class="login-error" id="login-error"></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard" id="dashboard" style="display:none">
+    <aside class="sidebar">
+      <div class="sidebar-logo">LUXE✦ADMIN</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" onclick="showPage('overview',this)" id="nav-overview">📊 Tổng quan</button>
+        <button class="nav-item" onclick="showPage('products',this)" id="nav-products">📦 Sản phẩm</button>
+        <button class="nav-item" onclick="showPage('orders',this)" id="nav-orders">🛒 Đơn hàng</button>
+      </nav>
+      <button class="btn-logout" onclick="logout()">🚪 Đăng xuất</button>
+    </aside>
+
+    <main class="main-content">
+      <!-- OVERVIEW -->
+      <div class="page" id="page-overview">
+        <h1>📊 Tổng quan</h1>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="card">
+          <h2>Đơn hàng gần đây</h2>
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Khách hàng</th><th>Tổng</th><th>Trạng thái</th><th>Ngày</th></tr></thead>
+            <tbody id="recent-orders"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="page hidden" id="page-products">
+        <div class="page-header">
+          <h1>📦 Sản phẩm</h1>
+          <button class="btn-add" onclick="openProductModal()">+ Thêm sản phẩm</button>
+        </div>
+        <div class="card">
+          <table class="data-table">
+            <thead><tr><th>Ảnh</th><th>Tên</th><th>Danh mục</th><th>Giá</th><th>Kho</th><th>Thao tác</th></tr></thead>
+            <tbody id="products-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="page hidden" id="page-orders">
+        <h1>🛒 Đơn hàng</h1>
+        <div class="card">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Khách hàng</th><th>SĐT</th><th>Sản phẩm</th><th>Tổng</th><th>Trạng thái</th><th>Ngày</th></tr></thead>
+            <tbody id="orders-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="product-modal" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">Thêm sản phẩm</h2>
+        <button class="modal-close" onclick="closeProductModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="edit-id">
+        <div class="form-row">
+          <div class="form-group"><label>Tên sản phẩm *</label><input type="text" id="f-name"></div>
+          <div class="form-group"><label>Thương hiệu</label><input type="text" id="f-brand"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Danh mục *</label>
+            <select id="f-category"><option value="ao">Áo</option><option value="quan">Quần</option><option value="giay">Giày</option><option value="phukien">Phụ kiện</option></select>
+          </div>
+          <div class="form-group"><label>Badge</label><input type="text" id="f-badge" placeholder="Hot, New, -20%..."></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Giá bán *</label><input type="number" id="f-price"></div>
+          <div class="form-group"><label>Giá gốc</label><input type="number" id="f-originalPrice"></div>
+          <div class="form-group"><label>Tồn kho</label><input type="number" id="f-stock" value="100"></div>
+        </div>
+        <div class="form-group"><label>Link ảnh</label><input type="text" id="f-img" placeholder="URL ảnh sản phẩm"></div>
+        <div class="form-group"><label>Mô tả</label><textarea id="f-description" rows="3"></textarea></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeProductModal()">Hủy</button>
+        <button class="btn-save" onclick="saveProduct()">Lưu sản phẩm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
