@@ -142,6 +142,7 @@ app.put('/api/admin/orders/:id/status', auth, (req, res) => {
 });
 
 // SPA fallback
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'index.html')));
 
 // Start
